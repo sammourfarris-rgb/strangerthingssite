@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hawkins Archive | Stranger Things Encyclopedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=ITC+Benguiat:wght@400;700&family=Cinzel:wght@400;700&family=Special+Elite&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/itc-benguiat');
+        
+        :root {
+            --st-red: #ff1a1a;
+            --st-dark: #0a0a0a;
+            --st-paper: #e8dcc0;
+            --st-gold: #d4af37;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Courier Prime', monospace;
+            background: var(--st-dark);
+            color: var(--st-paper);
+            overflow-x: hidden;
+        }
+        
+        .benguiat { font-family: 'ITC Benguiat', 'Cinzel', serif; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(180deg, #1a0000 0%, var(--st-dark) 100%);
+            border-bottom: 3px solid var(--st-red);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            color: var(--st-red);
+            text-shadow: 0 0 20px rgba(255,26,26,0.5);
+            letter-spacing: 0.1em;
+        }
+        
+        .logo p {
+            color: var(--st-gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+        
+        nav a {
+            color: var(--st-paper);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(212,175,55,0.3);
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        nav a:hover, nav a.active {
+            background: var(--st-red);
+            border-color: var(--st-red);
+            box-shadow: 0 0 15px rgba(255,26,26,0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--st-gold);
+            color: var(--st-gold);
+            padding: 0.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, rgba(255,26,26,0.1) 0%, transparent 100%);
+            border: 1px solid rgba(255,26,26,0.3);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--st-red), transparent);
+            animation: scan 3s infinite;
+        }
+        
+        @keyframes scan {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--st-red);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Image Containers */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--st-gold);
+            background: #1a1a1a;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 2rem 1rem 1rem;
+            font-size: 0.85rem;
+            color: var(--st-gold);
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid rgba(212,175,55,0.2);
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            border-color: var(--st-red);
+            box-shadow: 0 5px 20px rgba(255,26,26,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--st-red);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Info Sections */
+        .info-section {
+            background: rgba(26,26,26,0.8);
+            border-left: 4px solid var(--st-red);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .info-section h3 {
+            color: var(--st-gold);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .data-table th {
+            background: var(--st-red);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(255,26,26,0.05);
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--st-gold);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '▸';
+            position: absolute;
+            left: -1.8rem;
+            color: var(--st-red);
+            font-size: 1.2rem;
+        }
+        
+        .timeline-date {
+            color: var(--st-red);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        /* Two Column */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+                margin: 0 auto;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Roleplay Page Styles */
+        .character-sheet {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+            border: 2px solid var(--st-gold);
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .stat-block {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            color: var(--st-red);
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--st-gold);
+            text-transform: uppercase;
+        }
+        
+        /* Warning Box */
+        .warning-box {
+            background: rgba(255,26,26,0.1);
+            border: 2px solid var(--st-red);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+        
+        .warning-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .gallery-item {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border: 2px solid var(--st-gold);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            border-top: 3px solid var(--st-red);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .made-by {
+            color: var(--st-red);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+        
+        /* Utility */
+        .text-red { color: var(--st-red); }
+        .text-gold { color: var(--st-gold); }
+        .mb-2 { margin-bottom: 2rem; }
+        .mt-2 { margin-top: 2rem; }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 3px solid var(--st-gold);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: var(--st-gold);
+            font-size: 3rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Full size" id="lightbox-img">
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <h1 class="benguiat">THE HAWKINS ARCHIVE</h1>
+                <p>PROPERTY OF HAWKINS NATIONAL LABORATORY • CLEARANCE LEVEL 5</p>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMenu()">☰ MENU</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" onclick="showPage('home')" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" onclick="showPage('overview')" data-page="overview">Overview</a></li>
+                    <li><a href="#" onclick="showPage('characters')" data-page="characters">Characters</a></li>
+                    <li><a href="#" onclick="showPage('episodes')" data-page="episodes">Episodes</a></li>
+                    <li><a href="#" onclick="showPage('upside-down')" data-page="upside-down">The Upside Down</a></li>
+                    <li><a href="#" onclick="showPage('monsters')" data-page="monsters">Monsters</a></li>
+                    <li><a href="#" onclick="showPage('locations')" data-page="locations">Locations</a></li>
+                    <li><a href="#" onclick="showPage('eleven')" data-page="eleven">Eleven's Powers</a></li>
+                    <li><a href="#" onclick="showPage('timeline')" data-page="timeline">Timeline</a></li>
+                    <li><a href="#" onclick="showPage('roleplay')" data-page="roleplay">Roleplay</a></li>
+                    <li><a href="#" onclick="showPage('gallery')" data-page="gallery">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h2 class="benguiat">STRANGER THINGS</h2>
+                <p>When a young boy disappears, his mother, a police chief, and his friends must confront terrifying supernatural forces in order to get him back. Welcome to Hawkins, Indiana—where the 1980s never ended and the truth is stranger than fiction.</p>
+            </div>
+
+            <div class="image-container mb-2" style="height: 400px;">
+                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1200" alt="Stranger Things Cast">
+                <div class="image-caption">The Party • Hawkins, Indiana • 1983-1986</div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">ABOUT THIS ARCHIVE</h3>
+                <p>This classified database contains comprehensive information about the events in Hawkins, Indiana between 1983 and 1986. Due to the sensitive nature of the material—including details about the Upside Down, Hawkins National Laboratory, and the children known as "test subjects"—this archive is restricted to authorized personnel only.</p>
+                <p style="margin-top: 1rem;"><strong>WARNING:</strong> Exposure to information regarding the Upside Down may result in psychological distress, nosebleeds, or unwanted attention from entities beyond our dimension. Proceed with caution.</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card" onclick="showPage('characters')">
+                    <h3 class="benguiat">The Characters</h3>
+                    <p>Detailed profiles of the Party, the Byers family, Hawkins residents, and the scientists who started it all.</p>
+                </div>
+                <div class="card" onclick="showPage('upside-down')">
+                    <h3 class="benguiat">The Upside Down</h3>
+                    <p>Explore the alternate dimension, its ecosystem, and the rules that govern this dark reflection of our world.</p>
+                </div>
+                <div class="card" onclick="showPage('monsters')">
+                    <h3 class="benguiat">The Monsters</h3>
+                    <p>Classification files on the Demogorgon, Mind Flayer, Vecna, and all creatures from the Upside Down.</p>
+                </div>
+                <div class="card" onclick="showPage('roleplay')">
+                    <h3 class="benguiat">Roleplay Database</h3>
+                    <p>Create your own character, join the Party, and survive the horrors of Hawkins in our interactive RPG section.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <div>
+                    <h4 class="text-red benguiat">CLASSIFIED INFORMATION</h4>
+                    <p>This archive is the property of <strong>Farris</strong>, Archivist of Hawkins. Unauthorized distribution of this material is strictly prohibited. If you have accessed this database without proper clearance, please report to your nearest Hawkins National Laboratory facility for memory suppression procedures.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERVIEW PAGE -->
+        <div id="overview" class="page">
+            <div class="hero">
+                <h2 class="benguiat">SERIES OVERVIEW</h2>
+                <p>Four seasons. Four years of terror. One small town that will never be the same.</p>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <div class="image-container" style="height: 300px; margin-bottom: 1rem;">
+                        <img src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?w=800" alt="Hawkins Town">
+                        <div class="image-caption">Hawkins, Indiana • Population 12,000</div>
+                    </div>
+                    <h3 class="text-gold benguiat">The Premise</h3>
+                    <p>Set in the fictional town of Hawkins, Indiana in the 1980s, Stranger Things begins with the disappearance of 12-year-old Will Byers on November 6, 1983. His friends—Mike Wheeler, Dustin Henderson, and Lucas Sinclair—discover a mysterious girl with psychokinetic powers while searching for him. They soon learn that Will has been taken by a creature from a parallel dimension called the Upside Down.</p>
+                </div>
+                <div>
+                    <h3 class="text-gold benguiat">Production Facts</h3>
+                    <table class="data-table">
+                        <tr>
+                            <td>Created By</td>
+                            <td>The Duffer Brothers (Matt & Ross)</td>
+                        </tr>
+                        <tr>
+                            <td>Network</td>
+                            <td>Netflix</td>
+                        </tr>
+                        <tr>
+                            <td>First Released</td>
+                            <td>July 15, 2016</td>
+                        </tr>
+                        <tr>
+                            <td>Filming Location</td>
+                            <td>Atlanta, Georgia (standing in for Indiana)</td>
+                        </tr>
+                        <tr>
+                            <td>Seasons</td>
+                            <td>4 (2016-2022)</td>
+                        </tr>
+                        <tr>
+                            <td>Episodes</td>
+                            <td>34 total</td>
+                        </tr>
+                        <tr>
+                            <td>Final Season</td>
+                            <td>Season 5 (2025)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">1980s NOSTALGIA & INFLUENCES</h3>
+                <p>Stranger Things pays homage to 1980s pop culture, drawing inspiration from the works of Steven Spielberg (E.T., Close Encounters), Stephen King (Stand By Me, It, Firestarter), John Carpenter (The Thing, Halloween), and George Lucas (Star Wars). The show features an authentic 1980s aesthetic, from the production design and costumes to the synthesizer-heavy soundtrack.</p>
+                <p style="margin-top: 1rem;">Key influences include: <em>The Goonies</em> (group of kids on adventure), <em>Alien</em> (creature design), <em>Poltergeist</em> (supernatural family drama), <em>A Nightmare on Elm Street</em> (Vecna's dream-based attacks), and <em>The Terminator</em> (relentless pursuit).</p>
+            </div>
+
+            <div class="image-container mb-2" style="height: 350px;">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200" alt="80s Arcade">
+                <div class="image-caption">The Palace Arcade • Where the Party often gathered</div>
+            </div>
+        </div>
+
+        <!-- CHARACTERS PAGE -->
+        <div id="characters" class="page">
+            <div class="hero">
+                <h2 class="benguiat">CHARACTER PROFILES</h2>
+                <p>The heroes, villains, and victims of Hawkins, Indiana</p>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">THE PARTY</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="image-container" style="height: 200px; margin: -1.5rem -1.5rem 1rem;">
+                        <img src="https://images.unsplash.com/photo-1535295972055-1c762f4483e5?w=400" alt="Eleven">
+                    </div>
+                    <h3>Eleven / Jane Hopper</h3>
+                    <p><strong>Played by:</strong> Millie Bobby Brown</p>
+                    <p>Born Jane Ives, Eleven is a test subject from Hawkins Lab with psychokinetic powers. She escaped after being forced to make contact with the Demogorgon. Adopted by Chief Hopper, she becomes Mike's girlfriend and the Party's most powerful weapon against the Upside Down.</p>
+                </div>
+                <div class="card">
+                    <div class="image-container" style="height: 200px; margin: -1.5rem -1.5rem 1rem;">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="Mike Wheeler">
+                    </div>
+                    <h3>Mike Wheeler</h3>
+                    <p><strong>Played by:</strong> Finn Wolfhard</p>
+                    <p>The de facto leader of the Party and Eleven's boyfriend. Mike is fiercely loyal to his friends and the first to defend Eleven when she's threatened. His dedication to finding Will drives much of Season 1's plot.</p>
+                </div>
+                <div class="card">
+                    <div class="image-container" style="height: 200px; margin: -1.5rem -1.5rem 1rem;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Dustin Henderson">
+                    </div>
+                    <h3>Dustin Henderson</h3>
+                    <p><strong>Played by:</strong> Gaten Matarazzo</p>
+                    <p>The strategist and comic relief of the Party. Dustin has cleidocranial dysplasia (like the actor) and is known for his intelligence, loyalty, and love of science. He bonds with Steve Harrington in Season 2 and discovers Dart, a Demogorgon larva.</p>
+                </div>
+                <div class="card">
+                    <div class="image-container" style="height: 200px; margin: -1.5rem -1.5rem 1rem;">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Lucas Sinclair">
+                    </div>
+                    <h3>Lucas Sinclair</h3>
+                    <p><strong>Played by:</strong> Caleb McLaughlin</p>
+                    <p>The pragmatist of the Party, initially skeptical of Eleven. Lucas is brave, resourceful, and protective of his friends. He develops a relationship with Max Mayfield starting in Season 2.</p>
+                </div>
+                <div class="card">
+                    <div class="image-container" style="height: 200px; margin: -1.5rem -1.5rem 1rem;">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" alt="Will Byers">
+                    </div>
+                    <h3>Will Byers</h3>
+                    <p><strong>Played by:</strong> Noah Schnapp</p>
+                    <p>The catalyst for the series. Kidnapped by the Demogorgon in Season 1, possessed by the Mind Flayer in Season 2, and used as a spy in Season 3. Will has a deep connection to the Upside Down that persists even after his rescue.</p>
+                </div>
+                <div class="card">
+                    <div class="image-container" style="height: 200px; margin: -1.5rem -1.5rem 1rem;">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" alt="Max Mayfield">
+                    </div>
+                    <h3>Max Mayfield</h3>
+                    <p><strong>Played by:</strong> Sadie Sink</p>
+                    <p>Joined in Season 2. Max is a skateboarding "zoomer" from California with an abusive stepfather and stepbrother (Billy). She becomes Lucas's girlfriend and Eleven's best friend. Vecna nearly kills her in Season 4, leaving her in a coma.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2 mt-2">THE BYERS FAMILY</h3>
+            <div class="two-col">
+                <div class="info-section">
+                    <h4>Joyce Byers</h4>
+                    <p><strong>Winona Ryder</strong> - Will and Jonathan's mother. Joyce is determined, resourceful, and willing to do anything to protect her children. She deciphers Will's communications from the Upside Down using Christmas lights and later works with Murray Bauman and Hopper to uncover Russian conspiracies.</p>
+                </div>
+                <div class="info-section">
+                    <h4>Jonathan Byers</h4>
+                    <p><strong>Charlie Heaton</strong> - Will's older brother and an aspiring photographer. Jonathan is protective, artistic, and somewhat of an outsider. He develops a relationship with Nancy Wheeler and works with her to expose Hawkins Lab.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">ADULTS & AUTHORITY FIGURES</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Character</th>
+                    <th>Actor</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Jim Hopper</td>
+                    <td>David Harbour</td>
+                    <td>Police Chief, Eleven's adoptive father</td>
+                    <td>Alive (rescued from Russia)</td>
+                </tr>
+                <tr>
+                    <td>Bob Newby</td>
+                    <td>Sean Astin</td>
+                    <td>Joyce's boyfriend, RadioShack manager</td>
+                    <td>Deceased (Demodogs)</td>
+                </tr>
+                <tr>
+                    <td>Dr. Martin Brenner</td>
+                    <td>Matthew Modine</td>
+                    <td>Scientist, Eleven's "Papa"</td>
+                    <td>Deceased (Vecna)</td>
+                </tr>
+                <tr>
+                    <td>Murray Bauman</td>
+                    <td>Brett Gelman</td>
+                    <td>Conspiracy theorist, investigator</td>
+                    <td>Alive</td>
+                </tr>
+                <tr>
+                    <td>Karen Wheeler</td>
+                    <td>Cara Buono</td>
+                    <td>Mike, Nancy, and Holly's mother</td>
+                    <td>Alive</td>
+                </tr>
+                <tr>
+                    <td>Steve Harrington</td>
+                    <td>Joe Keery</td>
+                    <td>Former jock, babysitter, hero</td>
+                    <td>Alive</td>
+                </tr>
+                <tr>
+                    <td>Robin Buckley</td>
+                    <td>Maya Hawke</td>
+                    <td>Steve's coworker, codebreaker</td>
+                    <td>Alive</td>
+                </tr>
+                <tr>
+                    <td>Erica Sinclair</td>
+                    <td>Priah Ferguson</td>
+                    <td>Lucas's sister, genius</td>
+                    <td>Alive</td>
+                </tr>
+            </table>
+
+            <h3 class="text-gold benguiat mb-2">THE VILLAINS</h3>
+            <div class="card-grid">
+                <div class="card" style="border-color: var(--st-red);">
+                    <h3>Henry Creel / One / Vecna</h3>
+                    <p><strong>Played by:</strong> Jamie Campbell Bower</p>
+                    <p>The main antagonist of Season 4 and the mastermind behind all Upside Down activity. Born with psychic powers, he killed his family, was taken by Brenner, became the first test subject (One), and was banished to the Upside Down by Eleven. There, he became Vecna, a being who kills by breaking his victims' minds.</p>
+                </div>
+                <div class="card">
+                    <h3>Billy Hargrove</h3>
+                    <p><strong>Played by:</strong> Dacre Montgomery</p>
+                    <p>Max's abusive stepbrother. Possessed by the Mind Flayer in Season 3, he serves as the main physical threat until Eleven frees him momentarily before his death.</p>
+                </div>
+                <div class="card">
+                    <h3>The Mind Flayer</h3>
+                    <p>The shadowy entity controlling the Upside Down. It creates a physical body in Season 3 by possessing Billy and merging with rats. It seeks to invade Hawkins and eliminate Eleven.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EPISODES PAGE -->
+        <div id="episodes" class="page">
+            <div class="hero">
+                <h2 class="benguiat">EPISODE GUIDE</h2>
+                <p>Complete breakdown of all four seasons</p>
+            </div>
+
+            <h3 class="text-gold benguiat">SEASON 1 (2016) - "The Vanishing of Will Byers"</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter One: The Vanishing of Will Byers</div>
+                    <p>Will Byers disappears after encountering the Demogorgon. Eleven escapes Hawkins Lab. The Party searches for Will while Joyce receives strange phone calls.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Two: The Weirdo on Maple Street</div>
+                    <p>The boys find Eleven. Nancy goes to a party at Steve's house where Barb disappears. Joyce establishes communication with Will through lights.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Three: Holly, Jolly</div>
+                    <p>Eleven proves her powers. Hopper investigates Hawkins Lab. Nancy and Jonathan team up. The body "found" is revealed to be fake.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Four: The Body</div>
+                    <p>Eleven confirms Will is alive in the Upside Down. Joyce and Hopper break into the morgue. Nancy enters the Upside Down through a tree portal.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Five: The Flea and the Acrobat</div>
+                    <p>Eleven's backstory revealed. The Party splits over trust issues. Jonathan and Nancy prepare to trap the Demogorgon.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Six: The Monster</div>
+                    <p>Eleven kills agents defending the boys. Hopper and Joyce find the gate to the Upside Down. Nancy and Jonathan fight the Demogorgon.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Seven: The Bathtub</div>
+                    <p>Eleven uses a sensory deprivation tank to find Will and Barb. Barb is dead. Will is found alive but dying.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Eight: The Upside Down</div>
+                    <p>Hopper and Joyce rescue Will. Eleven destroys the Demogorgon but disappears. Will coughs up a slug-like creature. Season ends with uncertainty.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mt-2">SEASON 2 (2017) - "The Boy Who Came Back to Life"</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Nine: MADMAX</div>
+                    <p>Max and Billy arrive in Hawkins. Will has visions of the Upside Down. Dustin finds Dart, a strange creature.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Ten: Trick or Treat, Freak</div>
+                    <p>Halloween 1984. Will is possessed by the Mind Flayer. Bob advises Will to stand up to his fears. Eleven returns.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Eleven: The Pollywog</div>
+                    <p>Dart grows rapidly and escapes. Eleven leaves the cabin to find her mother. Will's possession deepens.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twelve: Will the Wise</div>
+                    <p>Will works for the Mind Flayer, sabotaging the lab's attempts to burn the tunnel system. Eleven finds her "sister" Kali in Chicago.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Thirteen: Dig Dug</div>
+                    <p>Hopper is trapped in the tunnel network. Bob heroically restores power but is killed by Demodogs. The lab is breached.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Fourteen: The Spy</div>
+                    <p>Will's possession is revealed. The Mind Flayer uses him to spy on the group. Eleven returns to save them.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Fifteen: The Lost Sister</div>
+                    <p>Eleven's journey to Chicago (controversial episode). She learns to channel her anger and returns to Hawkins.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Sixteen: The Mind Flayer</div>
+                    <p>The Mind Flayer is expelled from Will. Eleven closes the gate with Hopper's help. The Snow Ball dance. Max and Lucas dance; Dustin is rejected.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Seventeen: The Gate</div>
+                    <p>Actually titled "The Gate" - Eleven seals the gate to the Upside Down. The Demodogs are killed. Hawkins is "safe" for now.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mt-2">SEASON 3 (2019) - "The Battle of Starcourt"</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Eighteen: Suzie, Do You Copy?</div>
+                    <p>Summer 1985. Starcourt Mall opens. Russians are secretly operating beneath it. Dustin returns from camp with a girlfriend (Suzie).</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Nineteen: The Mall Rats</div>
+                    <p>Eleven and Max discover Billy is possessed. Steve and Robin investigate the Russians. Nancy and Jonathan fight monsters at the hospital.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty: The Case of the Missing Lifeguard</div>
+                    <p>Billy kidnaps Heather. The Flayer's army grows. Eleven uses her powers to spy on Billy and finds the Flayer's lair.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-One: The Sauna Test</div>
+                    <p>The group traps Billy in a sauna to confirm possession. He breaks free. The Flayer is building a physical body.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Two: The Flayed</div>
+                    <p>The Flayer's army of "Flayed" people is revealed. Tom and Bruce attack Nancy and Jonathan. Eleven kills them but is bitten by the Flayer.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Three: E Pluribus Unum</div>
+                    <p>Eleven removes the piece of Flayer from her leg. Hopper and Joyce infiltrate the Russian base. Dustin and Erica escape through the air vents.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Four: The Bite</div>
+                    <p>The Flayer attacks the cabin. Eleven is seriously injured. Billy resists the Flayer momentarily when Max reminds him of his mother.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Five: The Battle of Starcourt</div>
+                    <p>Epic finale. Hopper fights the Russian Terminator (Grigori). Joyce closes the gate, apparently killing Hopper. The Flayer is destroyed. Summer ends.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mt-2">SEASON 4 (2022) - "The Vecna Curse"</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Six: The Hellfire Club</div>
+                    <p>Spring 1986. The Party splits into different social groups. A new monster, Vecna, kills Chrissy Cunningham. Max is struggling with Billy's death.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Seven: Vecna's Curse</div>
+                    <p>Vecna's method revealed: he kills by breaking his victims' minds using their trauma. Max becomes a target. Eleven is bullied in California.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Eight: The Monster and the Superhero</div>
+                    <p>Eleven is arrested but rescued by Dr. Owens. She's taken to a facility to restore her powers through the Nina Project—reliving her trauma.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Twenty-Nine: Dear Billy</div>
+                    <p>Max writes letters to Billy. Vecna nearly kills her, but "Running Up That Hill" by Kate Bush saves her—music breaks the curse.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Thirty: The Nina Project</div>
+                    <p>Eleven's memories restored. She remembers that she banished Henry Creel (One) to the Upside Down, creating Vecna.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Thirty-One: The Dive</div>
+                    <p>Hopper is revealed alive in a Russian prison. He fights a Demogorgon. Nancy, Steve, and Robin investigate the Creel House.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Thirty-Two: The Massacre at Hawkins Lab</div>
+                    <p>Eleven remembers the truth: Henry Creel killed all the other test subjects. She defeated him and sent him to the Upside Down.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Thirty-Three: Papa</div>
+                    <p>Dr. Brenner dies protecting Eleven. She escapes and heads to Hawkins. Hopper, Joyce, and Murray escape Russia with Enzo (Yuri).</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Chapter Thirty-Four: The Piggyback</div>
+                    <p>Four-part finale. Vecna's plan revealed: four kills to open four gates. Max is nearly killed. Eddie dies heroically. Vecna succeeds—Hawkins is cracking apart.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- THE UPSIDE DOWN PAGE -->
+        <div id="upside-down" class="page">
+            <div class="hero">
+                <h2 class="benguiat">THE UPSIDE DOWN</h2>
+                <p>A dark reflection of our world, frozen in time and ruled by nightmare</p>
+            </div>
+
+            <div class="image-container mb-2" style="height: 400px;">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200" alt="Dark Forest">
+                <div class="image-caption">The Upside Down • A dimension of decay and death</div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">NATURE OF THE UPSIDE DOWN</h3>
+                <p>The Upside Down is an alternate dimension that mirrors our own, but in a state of total ecological collapse. It is perpetually dark, covered in floating spores, and filled with bioluminescent particles in the air. The atmosphere is toxic to humans, and the entire ecosystem is dominated by a hive mind controlled by the Mind Flayer (and ultimately Vecna).</p>
+                <p style="margin-top: 1rem;"><strong>Key Characteristics:</strong></p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Perpetual darkness with bioluminescent flora</li>
+                    <li>Constant snowfall of toxic spores</li>
+                    <li>All water is contaminated and dark</li>
+                    <li>Electrical systems behave erratically</li>
+                    <li>Time flows differently (frozen at November 6, 1983 when first gate opened)</li>
+                    <li>Magnetic field disturbances</li>
+                </ul>
+            </div>
+
+            <div class="two-col">
+                <div class="info-section">
+                    <h3 class="benguiat">THE GATES</h3>
+                    <p>Gates are tears in the fabric of reality connecting Hawkins to the Upside Down. The original gate was created at Hawkins National Laboratory when Eleven made contact with the Demogorgon during an experiment on November 6, 1983.</p>
+                    <p style="margin-top: 1rem;">In Season 4, Vecna creates new gates through ritualistic murders. Each murder creates a new gate, and four gates in specific locations form a pattern that will allow the Upside Down to fully merge with Hawkins.</p>
+                </div>
+                <div class="info-section">
+                    <h3 class="benguiat">ECOSYSTEM</h3>
+                    <p>The Upside Down has its own food web:</p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li><strong>Spores:</strong> Basic airborne particles</li>
+                        <li><strong> vines/Tendrils:</strong> Root-like structures spreading underground</li>
+                        <li><strong>Demodogs:</strong> Juvenile predators (Stage 4)</li>
+                        <li><strong>Demogorgons:</strong> Adult predators (Stage 5)</li>
+                        <li><strong>Demobats:</strong> Flying creatures serving Vecna</li>
+                        <li><strong>The Mind Flayer:</strong> The apex predator/hive mind</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <div>
+                    <h4 class="text-red benguiat">ENTRY SYMPTOMS</h4>
+                    <p>Humans entering the Upside Down without protection experience: difficulty breathing, coughing up spores, disorientation, time dilation, and gradual biological contamination. Extended exposure leads to "Flaying"—the process by which the Mind Flayer replaces a host's consciousness with its own.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">THE HIVE MIND</h3>
+            <p>All creatures in the Upside Down (except Vecna, who is independent but allied) are connected through a psychic hive mind controlled by the Mind Flayer. This means:</p>
+            <ul style="margin-left: 2rem; margin-bottom: 2rem;">
+                <li>What one creature sees, all creatures see</li>
+                <li>Coordinated attacks without verbal communication</li>
+                <li>Shared weaknesses (when the Mind Flayer is hurt, all creatures feel it)</li>
+                <li>Biological material can be reabsorbed and reused</li>
+            </ul>
+
+            <div class="image-container mb-2" style="height: 300px;">
+                <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1200" alt="Dark Dimension">
+                <div class="image-caption">The Mind Flayer's domain • Where light ends</div>
+            </div>
+        </div>
+
+        <!-- MONSTERS PAGE -->
+        <div id="monsters" class="page">
+            <div class="hero">
+                <h2 class="benguiat">MONSTER CLASSIFICATION</h2>
+                <p>Creatures from the Upside Down and beyond</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card" style="border-color: #8b0000;">
+                    <h3 class="benguiat">THE DEMOGORGON</h3>
+                    <p><strong>Classification:</strong> Humanoid Predator (Stage 5)</p>
+                    <p><strong>Height:</strong> 6-8 feet</p>
+                    <p><strong>First Appearance:</strong> Season 1, Chapter One</p>
+                    <p style="margin-top: 1rem;">The original monster. Humanoid with a flower-like head that opens to reveal rows of teeth. Hunts by sensing blood. Can create temporary gates. Killed by Eleven in Season 1 finale, but other Demogorgons exist in the Upside Down and Russia.</p>
+                </div>
+                <div class="card" style="border-color: #4a0080;">
+                    <h3 class="benguiat">THE MIND FLAYER</h3>
+                    <p><strong>Classification:</strong> Hive Mind Entity</p>
+                    <p><strong>Form:</strong> Shadow/Spider-like</p>
+                    <p><strong>First Appearance:</strong> Season 2, Chapter Six</p>
+                    <p style="margin-top: 1rem;">The intelligence behind the Upside Down. Appears as a massive shadowy spider-like entity. Can possess hosts (Flaying), create physical avatars, and control all Upside Down creatures. Seeks to conquer Hawkins and eliminate Eleven.</p>
+                </div>
+                <div class="card" style="border-color: #ff0000;">
+                    <h3 class="benguiat">VECNA</h3>
+                    <p><strong>Classification:</strong> Human-Derived Entity</p>
+                    <p><strong>True Identity:</strong> Henry Creel / One</p>
+                    <p><strong>First Appearance:</strong> Season 4, Chapter One</p>
+                    <p style="margin-top: 1rem;">The main antagonist of Season 4. Once Henry Creel, a psychic child who killed his family. Became Dr. Brenner's first test subject. Banished to the Upside Down by Eleven, where he transformed into Vecna. Kills by breaking victims' minds using their trauma.</p>
+                </div>
+                <div class="card">
+                    <h3 class="benguiat">DEMODOGS</h3>
+                    <p><strong>Classification:</strong> Juvenile Predator (Stage 4)</p>
+                    <p><strong>Height:</strong> 3-4 feet (quadrupedal)</p>
+                    <p><strong>First Appearance:</strong> Season 2, Chapter Three</p>
+                    <p style="margin-top: 1rem;">Juvenile Demogorgons. Quadrupedal, more animalistic. Dart (Dustin's pet) was a Demodog before maturing. Hunt in packs. Extremely fast and agile. Killed by Eleven when she closed the gate.</p>
+                </div>
+                <div class="card">
+                    <h3 class="benguiat">DEMOBATS</h3>
+                    <p><strong>Classification:</strong> Aerial Scout</p>
+                    <p><strong>Wingspan:</strong> 3-4 feet</p>
+                    <p><strong>First Appearance:</strong> Season 4, Chapter One</p>
+                    <p style="margin-top: 1rem;">Flying creatures serving Vecna. Swarm in large numbers. Used for reconnaissance and attacks. Eddie Munson died fighting them in the Upside Down. Vulnerable to fire and light.</p>
+                </div>
+                <div class="card">
+                    <h3 class="benguiat">THE FLAYED</h3>
+                    <p><strong>Classification:</strong> Human Hosts</p>
+                    <p><strong>Conversion:</strong> Mind Flayer possession</p>
+                    <p><strong>First Appearance:</strong> Season 3, Chapter Two</p>
+                    <p style="margin-top: 1rem;">Humans possessed by the Mind Flayer. Include Billy Hargrove, Heather Holloway, Tom Holloway, Bruce Lowe, and dozens of others. Can be identified by behavior changes and eventually physical transformation. Part of a hive mind.</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">LIFE CYCLE OF DEMOGORGONS</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Stage</th>
+                    <th>Form</th>
+                    <th>Description</th>
+                    <th>Seen In</th>
+                </tr>
+                <tr>
+                    <td>Stage 1</td>
+                    <td>Pollywog</td>
+                    <td>Tadpole-like, aquatic, small enough to fit in a tank</td>
+                    <td>Season 2 (Dart)</td>
+                </tr>
+                <tr>
+                    <td>Stage 2</td>
+                    <td>Frog-like</td>
+                    <td>Develops legs, can move on land, still small</td>
+                    <td>Season 2 (Dart)</td>
+                </tr>
+                <tr>
+                    <td>Stage 3</td>
+                    <td>Cat-sized</td>
+                    <td>Rapid growth, becomes aggressive, eats meat</td>
+                    <td>Season 2 (Dart)</td>
+                </tr>
+                <tr>
+                    <td>Stage 4</td>
+                    <td>Demodog</td>
+                    <td>Quadrupedal, loses face, develops strength and speed</td>
+                    <td>Season 2</td>
+                </tr>
+                <tr>
+                    <td>Stage 5</td>
+                    <td>Demogorgon</td>
+                    <td>Bipedal, full size, flower-head opens, apex predator</td>
+                    <td>Season 1, 2, 3, 4</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- LOCATIONS PAGE -->
+        <div id="locations" class="page">
+            <div class="hero">
+                <h2 class="benguiat">LOCATIONS</h2>
+                <p>The real and fictional places of Hawkins</p>
+            </div>
+
+            <div class="two-col">
+                <div class="info-section">
+                    <h3 class="benguiat">HAWKINS, INDIANA</h3>
+                    <p>A fictional town of approximately 12,000 residents in rural Indiana. The setting for the majority of the series. Actually filmed in and around Atlanta, Georgia.</p>
+                    <p style="margin-top: 1rem;"><strong>Notable Features:</strong></p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Hawkins National Laboratory</li>
+                        <li>Hawkins Middle School & High School</li>
+                        <li>Starcourt Mall (built 1985)</li>
+                        <li>Palace Arcade</li>
+                        <li>Family Video</li>
+                        <li>Mirkwood (forest area)</li>
+                    </ul>
+                </div>
+                <div class="info-section">
+                    <h3 class="benguiat">HAWKINS NATIONAL LABORATORY</h3>
+                    <p>A secretive federal facility conducting MKUltra experiments. The source of the Upside Down incursion. Dr. Martin Brenner conducted experiments on children with psychic potential here, including Eleven and Henry Creel.</p>
+                    <p style="margin-top: 1rem;"><strong>Filming Location:</strong> Emory University Briarcliff Campus (formerly Georgia Mental Health Institute), Atlanta, GA</p>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">KEY FILMING LOCATIONS (Real World)</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Location in Show</th>
+                    <th>Real Location</th>
+                    <th>Address</th>
+                </tr>
+                <tr>
+                    <td>Byers House</td>
+                    <td>Private Residence</td>
+                    <td>149 Coastline Rd, Fayetteville, GA</td>
+                </tr>
+                <tr>
+                    <td>Wheeler House</td>
+                    <td>Private Residence</td>
+                    <td>2530 Piney Wood Lane, East Point, GA</td>
+                </tr>
+                <tr>
+                    <td>Sinclair House</td>
+                    <td>Private Residence</td>
+                    <td>2550 Piney Wood Lane, East Point, GA</td>
+                </tr>
+                <tr>
+                    <td>Henderson House</td>
+                    <td>Private Residence</td>
+                    <td>2886 Piney Wood Drive, East Point, GA</td>
+                </tr>
+                <tr>
+                    <td>Harrington House</td>
+                    <td>Private Residence</td>
+                    <td>8253 Carlton Road, Riverdale, GA</td>
+                </tr>
+                <tr>
+                    <td>Downtown Hawkins</td>
+                    <td>Jackson Town Square</td>
+                    <td>Mulberry Street, Jackson, GA</td>
+                </tr>
+                <tr>
+                    <td>Hawkins Library</td>
+                    <td>Butts County Courthouse</td>
+                    <td>25 3rd Street, Jackson, GA</td>
+                </tr>
+                <tr>
+                    <td>Palace Arcade</td>
+                    <td>Former Church</td>
+                    <td>6501 E Church St, Douglasville, GA</td>
+                </tr>
+                <tr>
+                    <td>Starcourt Mall</td>
+                    <td>Gwinnett Place Mall</td>
+                    <td>2100 Pleasant Hill Rd, Duluth, GA</td>
+                </tr>
+                <tr>
+                    <td>Mirkwood/Forest</td>
+                    <td>Stone Mountain Park</td>
+                    <td>Stone Mountain, GA</td>
+                </tr>
+                <tr>
+                    <td>Russian Prison (Kamchatka)</td>
+                    <td>Lukiškės Prison</td>
+                    <td>Vilnius, Lithuania</td>
+                </tr>
+            </table>
+
+            <div class="image-container mb-2 mt-2" style="height: 350px;">
+                <img src="https://images.unsplash.com/photo-1565120509663-4762fa241e7e?w=1200" alt="Small Town">
+                <div class="image-caption">Downtown Hawkins • Where it all began</div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">LENORA HILLS, CALIFORNIA</h3>
+                <p>The Byers family relocated here after Season 3. Eleven attends Lenora Hills High School and faces severe bullying. Filmed in Albuquerque, New Mexico and surrounding areas.</p>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">KAMCHATKA, RUSSIA</h3>
+                    <p>Where Hopper was imprisoned after the events at Starcourt Mall. A Soviet facility conducting experiments with Demogorgons and the Upside Down. Actually filmed at Lukiškės Prison in Vilnius, Lithuania.</p>
+            </div>
+        </div>
+
+        <!-- ELEVEN'S POWERS PAGE -->
+        <div id="eleven" class="page">
+            <div class="hero">
+                <h2 class="benguiat">ELEVEN'S POWERS</h2>
+                <p>A comprehensive breakdown of Jane Ives's psychic abilities</p>
+            </div>
+
+            <div class="image-container mb-2" style="height: 400px;">
+                <img src="https://images.unsplash.com/photo-1535295972055-1c762f4483e5?w=1200" alt="Psychic Powers">
+                <div class="image-caption">Eleven accessing the Void • The space between worlds</div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">COMPLETE POWER BREAKDOWN</h3>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>1. Telekinesis</h3>
+                    <p>The ability to move objects with her mind. Her most frequently used power. Range: from flipping a van to crushing a Demogorgon's skull. Requires concentration and causes nosebleeds with heavy use.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Mind Walking (Remote Viewing)</h3>
+                    <p>Entering a trance state (the Void) to locate people anywhere in the world. Requires a blindfold and sensory deprivation. Used to find Will, Barbara, and track enemies.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Memory Reading</h3>
+                    <p>Accessing another person's memories by touching them or focusing on them in the Void. Used on her mother Terry Ives and on Billy Hargrove to find the Mind Flayer's lair.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Levitation</h3>
+                    <p>Lifting herself or others into the air. Saved Mike from the quarry cliff. Can suspend heavy objects and people simultaneously.</p>
+                </div>
+                <div class="card">
+                    <h3>5. Biokinesis</h3>
+                    <p>Manipulating biological processes. Can cause injury (breaking bones, crushing organs) or healing. Resurrected Max after Vecna's attack by restarting her heart.</p>
+                </div>
+                <div class="card">
+                    <h3>6. Dimensional Travel</h3>
+                    <p>Creating portals to the Upside Down. Accidentally opened the first gate in 1983. Can enter and exit the dimension, though this is extremely dangerous.</p>
+                </div>
+                <div class="card">
+                    <h3>7. Binding</h3>
+                    <p>Immobilizing enemies by restraining them with telekinetic force. Used against the Mind Flayer in Season 3 to buy time for the others to escape.</p>
+                </div>
+                <div class="card">
+                    <h3>8. Psychic Projection</h3>
+                    <p>Projecting her consciousness across distances. Can communicate with others psychically and perceive events beyond normal senses.</p>
+                </div>
+                <div class="card">
+                    <h3>9. Disintegration</h3>
+                    <p>Atomizing matter completely. Used to destroy the Demogorgon in Season 1 and the Mind Flayer's avatar in Season 3. Most power-intensive ability.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <div>
+                    <h4 class="text-red benguiat">POWER LIMITATIONS & COSTS</h4>
+                    <p>Eleven's powers drain her physically. Use causes nosebleeds, headaches, and eventual unconsciousness if overused. Her powers were suppressed after the Mind Flayer bite in Season 3, requiring the Nina Project to restore them in Season 4. She is not invincible—she can be overwhelmed by sufficient force or caught off guard.</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">THE VOID</h3>
+                <p>A psychic plane Eleven accesses when using her powers. Appears as an endless black space with a reflective floor. In the Void, she can locate anyone in the world by focusing on them, but she is vulnerable in the physical world while her consciousness is projected. The Void connects to the Upside Down, which is why she was able to make first contact with the Demogorgon.</p>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">POWER ORIGIN</h3>
+            <p>Eleven's mother, Terry Ives, participated in the MKUltra experiments at Hawkins Lab while pregnant. The experiments with psychedelic drugs and sensory deprivation unlocked latent psychic abilities in the fetus. Dr. Brenner recognized Jane's potential and took her from her mother at birth, raising her as "Eleven" (test subject 011) in the lab.</p>
+        </div>
+
+        <!-- TIMELINE PAGE -->
+        <div id="timeline" class="page">
+            <div class="hero">
+                <h2 class="benguiat">MASTER TIMELINE</h2>
+                <p>Every major event in the Stranger Things universe</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">March 1959</div>
+                    <p>Henry Creel born. Shows psychic abilities from young age.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">March 1959</div>
+                    <p>Henry murders his mother and sister, frames his father. Institutionalized.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1959-1979</div>
+                    <p>Henry becomes Dr. Brenner's first test subject (One). Other test subjects (Two through Ten) are experimented on and killed by Henry.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1971</div>
+                    <p>Terry Ives participates in MKUltra experiments while pregnant with Jane (Eleven).</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1971</div>
+                    <p>Jane Ives (Eleven) born. Taken by Dr. Brenner from her mother.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">September 8, 1979</div>
+                    <p>Henry (One) kills all test subjects except Eleven. Eleven banishes him to the Upside Down, where he becomes Vecna. The first gate is created.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1983</div>
+                    <p>Will Byers, Mike Wheeler, Dustin Henderson, Lucas Sinclair meet and form "The Party" playing Dungeons & Dragons.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">November 6, 1983</div>
+                    <p><strong>SEASON 1 BEGINS.</strong> Will Byers disappears. Eleven escapes Hawkins Lab. The Demogorgon hunts in Hawkins.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">November 12, 1983</div>
+                    <p>Will is rescued from the Upside Down. Eleven destroys the Demogorgon and vanishes.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">October 1984</div>
+                    <p><strong>SEASON 2 BEGINS.</strong> One year later. Max and Billy move to Hawkins. Dart is found. The Mind Flayer manifests.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">December 1984</div>
+                    <p>Eleven closes the gate. The Snow Ball. The Mind Flayer is trapped but not destroyed.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">July 1985</div>
+                    <p><strong>SEASON 3 BEGINS.</strong> Starcourt Mall opens. Russian conspiracy revealed. The Mind Flayer creates a physical body.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">July 4, 1985</div>
+                    <p>Battle of Starcourt. Hopper apparently dies closing the gate. The Byers family moves to California.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">March 1986</div>
+                    <p><strong>SEASON 4 BEGINS.</strong> Spring Break. Vecna emerges, killing teens in Hawkins. Eleven loses powers, regains them through Nina Project.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">March 1986</div>
+                    <p>Vecna's four gates open. Hawkins is cracking apart. The Upside Down begins to merge with the real world.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1986-1987</div>
+                    <p>The final battle approaches. Will Byers's connection to the Upside Down may be the key to defeating Vecna once and for all.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROLEPLAY PAGE -->
+        <div id="roleplay" class="page">
+            <div class="hero">
+                <h2 class="benguiat">HAWKINS RPG DATABASE</h2>
+                <p>Create your character. Join the Party. Survive.</p>
+            </div>
+
+            <div class="info-section">
+                <h3 class="benguiat">WELCOME TO THE GAME</h3>
+                <p>This is an interactive roleplaying system set in the Stranger Things universe. Create your own character, assign stats, choose your allegiance, and navigate the dangers of Hawkins, Indiana in 1983-1986.</p>
+                <p style="margin-top: 1rem;"><strong>How to Play:</strong> Use the character generator below to create your persona. Your stats will determine what you can do in the game. Higher BRAINS helps you solve puzzles. higher BRAWN helps you fight. higher BOLDNESS helps you face monsters without panicking.</p>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">CHARACTER GENERATOR</h3>
+            
+            <div class="character-sheet">
+                <h4 class="benguiat">CREATE YOUR CHARACTER</h4>
+                
+                <div style="margin: 1rem 0;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Character Name:</label>
+                    <input type="text" id="charName" placeholder="Enter name..." style="width: 100%; padding: 0.5rem; background: #0a0a0a; border: 1px solid var(--st-gold); color: var(--st-paper);">
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Year (1983-1986):</label>
+                    <select id="charYear" style="width: 100%; padding: 0.5rem; background: #0a0a0a; border: 1px solid var(--st-gold); color: var(--st-paper);">
+                        <option value="1983">1983 (Season 1)</option>
+                        <option value="1984">1984 (Season 2)</option>
+                        <option value="1985">1985 (Season 3)</option>
+                        <option value="1986">1986 (Season 4)</option>
+                    </select>
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Archetype:</label>
+                    <select id="charType" onchange="rollStats()" style="width: 100%; padding: 0.5rem; background: #0a0a0a; border: 1px solid var(--st-gold); color: var(--st-paper);">
+                        <option value="nerd">The Nerd (Brains +2, Brawn -1)</option>
+                        <option value="jock">The Jock (Brawn +2, Brains -1)</option>
+                        <option value="rebel">The Rebel (Boldness +2, Empathy -1)</option>
+                        <option value="outsider">The Outsider (Perception +2, Boldness -1)</option>
+                        <option value="psychic">The Psychic (Psyche +3, Brawn -2) - RARE</option>
+                        <option value="everyman">The Everyman (Balanced stats)</option>
+                    </select>
+                </div>
+
+                <button onclick="rollStats()" class="btn" style="background: var(--st-red); color: white; padding: 0.8rem 2rem; border: none; cursor: pointer; font-family: inherit; text-transform: uppercase; letter-spacing: 0.1em; margin: 1rem 0;">Roll Stats</button>
+
+                <div id="statsDisplay" style="display: none; margin-top: 2rem;">
+                    <h4 class="benguiat">YOUR STATS</h4>
+                    <div class="stat-block">
+                        <div class="stat">
+                            <div class="stat-value" id="statBrains">0</div>
+                            <div class="stat-label">Brains</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="statBrawn">0</div>
+                            <div class="stat-label">Brawn</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="statBold">0</div>
+                            <div class="stat-label">Boldness</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="statEmpathy">0</div>
+                            <div class="stat-label">Empathy</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="statPercep">0</div>
+                            <div class="stat-label">Perception</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="statPsyche">0</div>
+                            <div class="stat-label">Psyche</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--st-gold);">
+                        <h5 class="benguiat">CHARACTER SUMMARY</h5>
+                        <p id="charSummary" style="margin-top: 0.5rem;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2 mt-2">SCENARIO: THE MISSING BIKE</h3>
+            <div class="character-sheet">
+                <p><strong>Situation:</strong> It's November 1983. Your best friend's bike has disappeared from outside the Palace Arcade. There's a strange substance on the ground—black, tar-like, and it seems to move when you're not looking directly at it.</p>
+                
+                <p style="margin-top: 1rem;"><strong>What do you do?</strong></p>
+                
+                <div style="margin-top: 1rem;">
+                    <button onclick="playScenario('investigate')" style="display: block; width: 100%; padding: 1rem; margin: 0.5rem 0; background: #1a1a1a; border: 1px solid var(--st-gold); color: var(--st-paper); cursor: pointer; text-align: left;">
+                        A) Investigate the substance (Requires: Perception 3+)
+                    </button>
+                    <button onclick="playScenario('tell')" style="display: block; width: 100%; padding: 1rem; margin: 0.5rem 0; background: #1a1a1a; border: 1px solid var(--st-gold); color: var(--st-paper); cursor: pointer; text-align: left;">
+                        B) Tell an adult (Requires: Empathy 2+)
+                    </button>
+                    <button onclick="playScenario('ignore')" style="display: block; width: 100%; padding: 1rem; margin: 0.5rem 0; background: #1a1a1a; border: 1px solid var(--st-gold); color: var(--st-paper); cursor: pointer; text-align: left;">
+                        C) Ignore it and go home (No requirements)
+                    </button>
+                    <button onclick="playScenario('touch')" style="display: block; width: 100%; padding: 1rem; margin: 0.5rem 0; background: #1a1a1a; border: 1px solid var(--st-red); color: var(--st-red); cursor: pointer; text-align: left;">
+                        D) Touch the substance (DANGEROUS)
+                    </button>
+                </div>
+
+                <div id="scenarioResult" style="margin-top: 1rem; padding: 1rem; display: none;"></div>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2 mt-2">FACTIONS</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>The Party</h3>
+                    <p><strong>Members:</strong> Mike, Dustin, Lucas, Will, Eleven, Max</p>
+                    <p style="margin-top: 0.5rem;">The main group of kids fighting supernatural threats. If you join them, you gain access to their resources (D&D manuals, walkie-talkies, the Wheeler basement) but you're also a primary target for monsters.</p>
+                </div>
+                <div class="card">
+                    <h3>Hawkins High</h3>
+                    <p><strong>Members:</strong> Steve, Nancy, Jonathan, Robin</p>
+                    <p style="margin-top: 0.5rem;">The older teens. Better resources (cars, jobs) but more responsibilities. Often act as backup for The Party or conduct parallel investigations.</p>
+                </div>
+                <div class="card">
+                    <h3>Hawkins Lab</h3>
+                    <p><strong>Members:</strong> Dr. Brenner, scientists, agents</p>
+                    <p style="margin-top: 0.5rem;">The antagonists (mostly). They have advanced technology and knowledge of the Upside Down, but their methods are ruthless. Playing as a scientist offers unique perspective but moral compromises.</p>
+                </div>
+                <div class="card">
+                    <h3>The Scoops Troop</h3>
+                    <p><strong>Members:</strong> Steve, Robin, Dustin, Erica</p>
+                    <p style="margin-top: 0.5rem;">Formed in Season 3. Focuses on the Russian conspiracy and Starcourt Mall. Good for spy/espionage style gameplay.</p>
+                </div>
+                <div class="card">
+                    <h3>Hellfire Club</h3>
+                    <p><strong>Members:</strong> Eddie, Dustin, Lucas, Erica</p>
+                    <p style="margin-top: 0.5rem;">The D&D club. Outcasts and misfits who are actually the heroes. Season 4 focus. Good for players who want to be underestimated by NPCs.</p>
+                </div>
+                <div class="card" style="border-color: var(--st-red);">
+                    <h3>The Upside Down</h3>
+                    <p><strong>Members:</strong> Vecna, Mind Flayer, Demogorgons</p>
+                    <p style="margin-top: 0.5rem;">NOT RECOMMENDED FOR NEW PLAYERS. Playing as a creature from the Upside Down offers immense power but limited roleplay options. You are the horror others fear.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GALLERY PAGE -->
+        <div id="gallery" class="page">
+            <div class="hero">
+                <h2 class="benguiat">VISUAL ARCHIVE</h2>
+                <p>Images from Hawkins and beyond</p>
+            </div>
+
+            <h3 class="text-gold benguiat mb-2">SEASON 1-4 MOMENTS</h3>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=400" alt="The Party">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?w=400" alt="Hawkins">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400" alt="Arcade">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400" alt="Forest">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=400" alt="Dark">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1565120509663-4762fa241e7e?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1565120509663-4762fa241e7e?w=400" alt="Town">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1535295972055-1c762f4483e5?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1535295972055-1c762f4483e5?w=400" alt="Eleven">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="Mike">
+                </div>
+            </div>
+
+            <div class="info-section mt-2">
+                <h3 class="benguiat">IMAGE CREDITS</h3>
+                <p>All images sourced from Unsplash and are used for educational and transformative purposes. Stranger Things is a trademark of Netflix, Inc. This is a fan-made archive created by <strong class="text-red">Farris</strong> for educational purposes.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 class="benguiat" style="color: var(--st-red); margin-bottom: 1rem;">THE HAWKINS ARCHIVE</h3>
+            <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                This is an unofficial fan site dedicated to Stranger Things. 
+                All content is for educational and entertainment purposes.
+            </p>
+            <p class="made-by">Made by Farris</p>
+            <p style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5;">
+                Property of Hawkins National Laboratory • Clearance Level 5 Required • 
+                Unauthorized access will result in immediate termination and possible exposure to the Upside Down
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            document.getElementById('navMenu').classList.remove('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Lightbox
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Character Generator
+        function rollStats() {
+            const type = document.getElementById('charType').value;
+            let stats = {
+                brains: Math.floor(Math.random() * 3) + 2,
+                brawn: Math.floor(Math.random() * 3) + 2,
+                bold: Math.floor(Math.random() * 3) + 2,
+                empathy: Math.floor(Math.random() * 3) + 2,
+                percep: Math.floor(Math.random() * 3) + 2,
+                psyche: 0
+            };
+
+            // Apply archetype modifiers
+            switch(type) {
+                case 'nerd':
+                    stats.brains += 2;
+                    stats.brawn -= 1;
+                    break;
+                case 'jock':
+                    stats.brawn += 2;
+                    stats.brains -= 1;
+                    break;
+                case 'rebel':
+                    stats.bold += 2;
+                    stats.empathy -= 1;
+                    break;
+                case 'outsider':
+                    stats.percep += 2;
+                    stats.bold -= 1;
+                    break;
+                case 'psychic':
+                    stats.psyche = Math.floor(Math.random() * 3) + 3;
+                    stats.brawn -= 2;
+                    break;
+                case 'everyman':
+                    // Balanced - no changes
+                    break;
+            }
+
+            // Ensure no stat below 1
+            for(let key in stats) {
+                if(stats[key] < 1) stats[key] = 1;
+            }
+
+            // Display stats
+            document.getElementById('statBrains').textContent = stats.brains;
+            document.getElementById('statBrawn').textContent = stats.brawn;
+            document.getElementById('statBold').textContent = stats.bold;
+            document.getElementById('statEmpathy').textContent = stats.empathy;
+            document.getElementById('statPercep').textContent = stats.percep;
+            document.getElementById('statPsyche').textContent = stats.psyche;
+
+            // Generate summary
+            const name = document.getElementById('charName').value || 'Unknown';
+            const year = document.getElementById('charYear').value;
+            let summary = `${name} is a ${type} in Hawkins during ${year}. `;
+            
+            if(stats.brains >= 4) summary += "You're the smartest in your class. ";
+            if(stats.brawn >= 4) summary += "You can hold your own in a fight. ";
+            if(stats.psyche > 0) summary += "You have strange dreams and sometimes know things before they happen. ";
+            if(stats.bold <= 2) summary += "You tend to freeze up when things get scary. ";
+            
+            summary += "Good luck surviving the Upside Down.";
+            
+            document.getElementById('charSummary').textContent = summary;
+            document.getElementById('statsDisplay').style.display = 'block';
+        }
+
+        // Scenario Player
+        function playScenario(choice) {
+            const resultDiv = document.getElementById('scenarioResult');
+            resultDiv.style.display = 'block';
+            
+            let message = '';
+            switch(choice) {
+                case 'investigate':
+                    message = '<strong style="color: var(--st-gold);">SUCCESS:</strong> You notice the substance is organic and seems to be spreading toward the storm drain. You find a strange egg-like object nearby. Gain +1 Perception. However, you feel like something is watching you from the trees...';
+                    break;
+                case 'tell':
+                    message = '<strong style="color: var(--st-gold);">MIXED:</strong> The police officer thinks you\'re playing a prank, but your description matches missing persons reports. You\'re told to go home. Later, you see a white van watching your house. You\'ve been noticed by Hawkins Lab.';
+                    break;
+                case 'ignore':
+                    message = '<strong style="color: #666;">SAFE:</strong> You go home. That night, you hear sirens. The next morning, you learn your friend never came home. The guilt will haunt you. But you\'re alive.';
+                    break;
+                case 'touch':
+                    message = '<strong style="color: var(--st-red);">DANGER:</strong> The substance burns! You pull back, but a piece is stuck to your hand. It\'s cold, so cold. You feel something in your mind—a presence. You now have a connection to the Upside Down. This may help or doom you.';
+                    break;
+            }
+            
+            resultDiv.innerHTML = message;
+        }
+
+        // Console Easter Egg
+        console.log('%cTHE HAWKINS ARCHIVE', 'color: #ff1a1a; font-size: 24px; font-family: serif; font-weight: bold;');
+        console.log('%cMade by Farris', 'color: #d4af37; font-size: 16px;');
+        console.log('%c"Friends don\'t lie." - Eleven', 'color: #888; font-style: italic;');
+    </script>
+
+</body>
+</html>
